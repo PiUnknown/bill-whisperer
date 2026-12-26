@@ -1,1 +1,26 @@
-{}
+{
+  "bill": {
+    "schemaVersion": 1,
+    "source": "extract",
+    "currency": "INR",
+    "printedTotal": { "value": 15400, "raw": "₹154.00", "confidence": 0.99, "box": null },
+    "lines": [
+      { "id": "L1", "label": { "value": "Energy charge", "raw": "Energy charge", "confidence": 0.99, "box": null }, "amount": { "value": 10000, "raw": "₹100.00", "confidence": 0.99, "box": null }, "quantityMilli": { "value": 10000, "raw": "10", "confidence": 0.98, "box": null }, "rateE4": { "value": 100000, "raw": "₹10.00", "confidence": 0.98, "box": null } },
+      { "id": "L2", "label": { "value": "Meter rent", "raw": "Meter rent", "confidence": 0.98, "box": null }, "amount": { "value": 1200, "raw": "₹12.00", "confidence": 0.98, "box": null }, "quantityMilli": null, "rateE4": null },
+      { "id": "L3", "label": { "value": "Meter rent", "raw": "Meter rent", "confidence": 0.98, "box": null }, "amount": { "value": 1200, "raw": "₹12.00", "confidence": 0.98, "box": null }, "quantityMilli": null, "rateE4": null },
+      { "id": "L4", "label": { "value": "Fuel adjustment", "raw": "Fuel adjustment", "confidence": 0.96, "box": null }, "amount": { "value": 3000, "raw": "₹30.00", "confidence": 0.96, "box": null }, "quantityMilli": { "value": 10000, "raw": "10", "confidence": 0.96, "box": null }, "rateE4": { "value": 25000, "raw": "₹2.50", "confidence": 0.96, "box": null } }
+    ],
+    "taxes": [],
+    "unreadableRows": []
+  },
+  "findings": [
+    { "id": "duplicate:L2:L3", "check": "duplicate", "status": "ready", "direction": "over", "label": "Meter rent", "rowIds": ["L2", "L3"], "printedPaise": 2400, "expectedPaise": 1200, "disputedPaise": 1200, "count": 2, "boxes": [], "minConfidence": 0.98 },
+    { "id": "quantity_rate:L4", "check": "quantity_rate", "status": "ready", "direction": "over", "label": "Fuel adjustment", "rowIds": ["L4"], "printedPaise": 3000, "expectedPaise": 2500, "disputedPaise": 500, "count": null, "boxes": [], "minConfidence": 0.96 }
+  ],
+  "checks": [
+    { "check": "sum", "state": "passed", "rowsChecked": 4, "reason": null },
+    { "check": "duplicate", "state": "failed", "rowsChecked": 4, "reason": null },
+    { "check": "quantity_rate", "state": "failed", "rowsChecked": 2, "reason": null },
+    { "check": "percentage_base", "state": "skipped", "rowsChecked": 0, "reason": "No tax rows have both a printed base and percentage." }
+  ]
+}

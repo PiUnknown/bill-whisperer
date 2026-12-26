@@ -1,1 +1,22 @@
-{}
+{
+  "bill": {
+    "schemaVersion": 1,
+    "source": "extract",
+    "currency": "INR",
+    "printedTotal": { "value": 10000, "raw": "₹100.00", "confidence": 0.99, "box": null },
+    "lines": [
+      { "id": "L1", "label": { "value": "Energy charge", "raw": "Energy charge", "confidence": 0.99, "box": null }, "amount": { "value": 8000, "raw": "₹80.00", "confidence": 0.99, "box": null }, "quantityMilli": { "value": 10000, "raw": "10", "confidence": 0.99, "box": null }, "rateE4": { "value": 80000, "raw": "₹8.00", "confidence": 0.99, "box": null } }
+    ],
+    "taxes": [
+      { "id": "T1", "label": { "value": "Electricity duty", "raw": "Electricity duty 25%", "confidence": 0.99, "box": null }, "amount": { "value": 2000, "raw": "₹20.00", "confidence": 0.99, "box": null }, "percentE4": { "value": 250000, "raw": "25%", "confidence": 0.99, "box": null }, "base": { "value": 8000, "raw": "₹80.00", "confidence": 0.99, "box": null } }
+    ],
+    "unreadableRows": []
+  },
+  "findings": [],
+  "checks": [
+    { "check": "sum", "state": "passed", "rowsChecked": 2, "reason": null },
+    { "check": "duplicate", "state": "passed", "rowsChecked": 2, "reason": null },
+    { "check": "quantity_rate", "state": "passed", "rowsChecked": 1, "reason": null },
+    { "check": "percentage_base", "state": "passed", "rowsChecked": 1, "reason": null }
+  ]
+}

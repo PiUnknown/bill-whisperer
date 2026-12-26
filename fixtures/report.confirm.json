@@ -1,1 +1,24 @@
-{}
+{
+  "bill": {
+    "schemaVersion": 1,
+    "source": "parse_fallback",
+    "currency": "INR",
+    "printedTotal": { "value": 10000, "raw": "₹100.00", "confidence": 0.93, "box": null },
+    "lines": [
+      { "id": "L1", "label": { "value": "Current charges", "raw": "Current charges", "confidence": 0.95, "box": null }, "amount": { "value": 7000, "raw": "₹70.00", "confidence": 0.91, "box": null }, "quantityMilli": null, "rateE4": null }
+    ],
+    "taxes": [
+      { "id": "T1", "label": { "value": "Electricity duty", "raw": "Electricity duty", "confidence": 0.72, "box": null }, "amount": { "value": 3500, "raw": "₹35.00", "confidence": 0.68, "box": null }, "percentE4": null, "base": null }
+    ],
+    "unreadableRows": []
+  },
+  "findings": [
+    { "id": "sum:total", "check": "sum", "status": "confirm", "direction": "under", "label": "Bill total", "rowIds": ["L1", "T1"], "printedPaise": 10000, "expectedPaise": 10500, "disputedPaise": 500, "count": null, "boxes": [], "minConfidence": 0.68 }
+  ],
+  "checks": [
+    { "check": "sum", "state": "failed", "rowsChecked": 2, "reason": null },
+    { "check": "duplicate", "state": "passed", "rowsChecked": 2, "reason": null },
+    { "check": "quantity_rate", "state": "skipped", "rowsChecked": 0, "reason": "No line has both a printed quantity and rate." },
+    { "check": "percentage_base", "state": "skipped", "rowsChecked": 0, "reason": "No tax row has both a printed base and percentage." }
+  ]
+}

@@ -1,1 +1,51 @@
-{}
+{
+  "_mock": true,
+  "_mock_reason": "No SARVAM_API_KEY was available for step 3; all bill values below are synthetic.",
+  "job_id": "mock-job-001",
+  "type": "extract",
+  "status": "completed",
+  "usage": { "pages_total": 1, "pages_processed": 1, "pages_succeeded": 1, "pages_failed": 0 },
+  "result": {
+    "printed_total": "₹154.00",
+    "lines": [
+      { "label": "Energy charge", "amount": "₹100.00", "quantity": "10", "rate": "₹10.00" },
+      { "label": "Meter rent", "amount": "₹12.00", "quantity": "", "rate": "" },
+      { "label": "Meter rent", "amount": "₹12.00", "quantity": "", "rate": "" },
+      { "label": "Fuel adjustment", "amount": "₹30.00", "quantity": "10", "rate": "₹2.50" }
+    ],
+    "taxes": []
+  },
+  "annotations": {
+    "printed_total": { "confidence": 0.99, "sources": [{ "bbox_norm": [0.72, 0.91, 0.92, 0.95] }] },
+    "lines": [
+      {
+        "label": { "confidence": 0.99, "sources": [{ "bbox_norm": [0.08, 0.22, 0.28, 0.25] }] },
+        "amount": { "confidence": 0.99, "sources": [{ "bbox_norm": [0.73, 0.22, 0.92, 0.25] }] },
+        "quantity": { "confidence": 0.98, "sources": [{ "bbox_norm": [0.38, 0.22, 0.46, 0.25] }] },
+        "rate": { "confidence": 0.98, "sources": [{ "bbox_norm": [0.54, 0.22, 0.64, 0.25] }] }
+      },
+      {
+        "label": { "confidence": 0.98, "sources": [{ "bbox_norm": [0.08, 0.34, 0.28, 0.37] }] },
+        "amount": { "confidence": 0.98, "sources": [{ "bbox_norm": [0.73, 0.34, 0.92, 0.37] }] },
+        "quantity": { "confidence": 0, "sources": [] },
+        "rate": { "confidence": 0, "sources": [] }
+      },
+      {
+        "label": { "confidence": 0.98, "sources": [{ "bbox_norm": [0.08, 0.46, 0.28, 0.49] }] },
+        "amount": { "confidence": 0.98, "sources": [{ "bbox_norm": [0.73, 0.46, 0.92, 0.49] }] },
+        "quantity": { "confidence": 0, "sources": [] },
+        "rate": { "confidence": 0, "sources": [] }
+      },
+      {
+        "label": { "confidence": 0.96, "sources": [{ "bbox_norm": [0.08, 0.58, 0.28, 0.61] }] },
+        "amount": { "confidence": 0.96, "sources": [{ "bbox_norm": [0.73, 0.58, 0.92, 0.61] }] },
+        "quantity": { "confidence": 0.96, "sources": [{ "bbox_norm": [0.38, 0.58, 0.46, 0.61] }] },
+        "rate": { "confidence": 0.96, "sources": [{ "bbox_norm": [0.54, 0.58, 0.64, 0.61] }] }
+      }
+    ],
+    "taxes": []
+  },
+  "source_map": {},
+  "version": 1,
+  "documents": [{ "filename": "mock-bill.jpg", "page_count": 1, "status": "completed", "language": "en-IN" }]
+}

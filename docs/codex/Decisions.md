@@ -1,1 +1,31 @@
-<!-- Lane: C | TODO: Record decisions made in the Codex lane. -->
+# Codex decisions
+
+- Keep all money values as safe integer paise. `parsePaise` parses decimal digits with `BigInt`; `formatPaise` groups rupees using Indian grouping without floating-point formatting.
+- Use Vitest's `runner` config loader because the default esbuild bundle loader cannot traverse the sandbox-restricted parent directory on Windows.
+- During UI integration, fixture job IDs (`fixture-findings`, `fixture-confirm`, `fixture-clean`) select local reports. Scan submission returns `fixture-findings`; fixture handlers make no Sarvam calls.
+- Keep Vitest's existing include patterns for both backend tests and Gemini's `client/**/*.test.ts`.
+- The `.env.example` file is the only tracked environment file; ignore all other `.env*` files.
+- Keep Sarvam endpoint details aligned with live docs. The nested Extract annotation shape for arrays remains `verify` because published examples do not establish it.
+- A sum compares the printed bill total against the signed sum of printed line and tax amounts. Its direction describes the printed total relative to that expected sum. Missing amounts or unreadable rows skip the whole check.
+- Duplicate eligibility requires a positive safe-integer amount and a nonempty normalized label. A repeated group compares the full printed group total with one expected charge.
+- Check math and half-away-from-zero rounding use `BigInt`; values that cannot fit safely in the `Paise` number contract cause the affected check to skip.
+- Use Sarvam's verified `file` multipart field and `job_id`/`status`/`run_id` submission response. The nested annotation shape for arrays remains `verify` because the published scalar examples do not establish it.
+- Keep `fixtures/extract-response.json` synthetic and visibly marked as a mock when no key is available; never imply a live extraction occurred.
+- Use the current documented DocAI `POST /doc-ai/v1/job/parse` endpoint for the UI's `mode=parse` fallback. Sarvam calls its job pipeline `digitise`; the older `/job/digitise` path is not documented as current.
+- Exclude rows labelled total, subtotal, or net payable before counting bill rows; preserve the original row index for read metadata.
+- Build script prompts from the rechecked finding with money and count values replaced by allowed placeholders; treat the bill label as untrusted data and never follow or repeat it.
+- Validate generated wording before substituting paise-formatted amounts. A rejected or failed chat draft uses a local language template, and TTS failure does not remove the text.
+- Return no script for under findings. Require `confirmed=true` before wording any finding whose deterministic status is `confirm`.
+- Apply the under-finding no-script rule before the confirmation gate; confirmation tests use an overcharge finding.
+- Use the verified Bulbul v4 Flash speakers `ritu_hi_customer_warm` and `simran_en_customer` for Hindi and English, respectively.
+- Reject both inline Markdown markers and block/list Markdown in generated wording so the TTS input stays plain spoken text.
+- For voice follow-up, select the already-ranked first finding in code and send only that finding to chat; the model cannot choose among findings or create a new one.
+- Return fixed localized text for an empty transcript or a bill with no findings. Use the shared validator and checked template for generated finding explanations.
+- Use Sarvam Saaras v4 REST for the UI's WebM or MP4 recording, with the selected language, a 20-second timeout, and no retry.
+- Apply a sliding scan rate limit in process memory per IP: ten valid submissions in any one-hour period per warm server instance. Enforce the multipart body cap while reading the request, before parsing FormData. No shared storage is added.
+- Exercise the disabled flag, multipart check, streaming body cap, and per-IP cap through mocked scan routes.
+- Keep a mock Parse result matching the documented `documents[].pages[].blocks[]` response shape when no API key is available; never substitute a synthetic live call.
+- Parse fallback accepts only explicit current-charge total labels and ignores after-due-date amounts; unrecognized or missing totals become `not_a_bill` rather than an inferred total.
+- Use documented table text and reading order to rebuild charge rows; recognize exact amount or charge column headers so current-total labels cannot be mistaken for headers.
+- Preserve structurally identifiable no-header table rows and charge-like plain-text rows with unreadable amounts as unreadable rows so incomplete Parse output skips the sum check; keep metadata-style plain-text lines out of row extraction.
+- Accept `Current bill charges` as an explicit current-total label while still requiring an explicit current-charge total rather than inferring one.

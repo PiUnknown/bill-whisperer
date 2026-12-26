@@ -1,1 +1,35 @@
-{}
+{
+  "_mock": true,
+  "_mock_reason": "No SARVAM_API_KEY was available for step 6; all bill values below are synthetic.",
+  "job_id": "mock-parse-job-001",
+  "type": "digitise",
+  "status": "completed",
+  "usage": { "pages_total": 1, "pages_processed": 1, "pages_succeeded": 1, "pages_failed": 0 },
+  "documents": [
+    {
+      "filename": "mock-bill.jpg",
+      "page_count": 1,
+      "language": "en-IN",
+      "status": "completed",
+      "pages": [
+        {
+          "page_num": 1,
+          "status": "completed",
+          "image_width": 1000,
+          "image_height": 1400,
+          "blocks": [
+            { "block_id": "p1-b1", "text": "Current charges", "layout_tag": "section-title", "reading_order": 1, "bbox_norm": [0.05, 0.1, 0.4, 0.14] },
+            {
+              "block_id": "p1-b2",
+              "text": "<table><tr><th>Particulars</th><th>Quantity</th><th>Rate (Rs.)</th><th>Amount (Rs.)</th></tr><tr><td>Energy charge</td><td>10</td><td>₹10.00</td><td>₹100.00</td></tr><tr><td>Meter rent</td><td></td><td></td><td>₹12.00</td></tr><tr><td>Meter rent</td><td></td><td></td><td>₹12.00</td></tr><tr><td>Fuel adjustment</td><td>10</td><td>₹2.50</td><td>₹30.00</td></tr><tr><td>Total current charges</td><td></td><td></td><td>₹154.00</td></tr></table>",
+              "layout_tag": "table",
+              "reading_order": 2,
+              "bbox_norm": [0.05, 0.16, 0.95, 0.7]
+            },
+            { "block_id": "p1-b3", "text": "Amount payable after due date: ₹165.00", "layout_tag": "paragraph", "reading_order": 3, "bbox_norm": [0.05, 0.9, 0.8, 0.94] }
+          ]
+        }
+      ]
+    }
+  ]
+}

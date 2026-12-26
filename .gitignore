@@ -1,5 +1,6 @@
-# Lane: C — TODO: Keep local secrets, build artifacts, dependencies, and private sample bills out of git.
-.env
+# Keep local secrets, build artifacts, dependencies, and private bills out of git.
+.env*
+!.env.example
 node_modules
 .next
 /private-bills
